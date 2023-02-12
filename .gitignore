@@ -27,8 +27,8 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-_bookdown_files
-_book
+bookdown_files
+book
 packages.bib
 images/dedication.lyx
 
