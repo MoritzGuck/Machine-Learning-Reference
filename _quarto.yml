@@ -2,6 +2,10 @@ project:
   type: book
   output-dir: "../ML_reference_site"
 
+execute:
+  cache: true
+  freeze: auto
+  
 book:
   title: "Machine Learning Reference"
   author: "Moritz Gück"
@@ -39,6 +43,20 @@ book:
       chapters:
         - "source/tutorials/creating_grounding_db.ipynb"
 
+  navbar:
+    background: primary # Optional: styles the bar
+    left:
+      - text: "Cheat Sheets"
+        href: https://moritzguck.github.io/Code-Cheatsheets/
+      - text: "ML"
+        href: https://ml-reference.net
+      - text: "Engineering"
+        href: coming_soon.qmd
+      - text: "Blog"
+        href: coming_soon.qmd
+
+
+
   sidebar:
     search: true
     collapse-level: 3
@@ -64,10 +82,9 @@ website:
 format:
   html:
     theme:
-      # light: cosmo
-      # dark: slate
-      - cosmo
-      - custom.scss
+      light: flatly
+      dark: darkly
+    respect-user-color-scheme: true
     toc: true
     toc-location: right
     toc-depth: 2
