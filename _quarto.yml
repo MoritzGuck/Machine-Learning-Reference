@@ -58,10 +58,8 @@ book:
 
 
   sidebar:
-    search: true
     collapse-level: 3
-    background: light
-    style: floating
+    style: docked
     border: false
     tools:
       - icon: github
@@ -77,6 +75,9 @@ bibliography: references.bib
 
 website:
   favicon: assets/favicon.png
+  search: 
+    location: sidebar
+    type: textbox
 
 
 format:
@@ -99,6 +100,7 @@ format:
     monofont: Courier
     link-external-icon: true
     link-external-newwindow: true
+    search: true
 
   pdf:
     documentclass: scrreprt
