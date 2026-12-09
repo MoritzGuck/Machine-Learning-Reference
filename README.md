@@ -19,11 +19,11 @@ The currently incomplete sections are marked in grey.
 
 1. Clone the repo and give it a Star. :)
 
-2.  Download R language pack (Suggestion: Download [R-Studio](https://posit.co/download/rstudio-desktop/))
+2.  Install [Quarto](https://quarto.org/docs/get-started/) (the static site generator used for this book).
 
-3.  Install bookdown-package ([Documentation](https://bookdown.org/yihui/bookdown/get-started.html))
+3.  Install [uv](https://docs.astral.sh/uv/) (Python package manager) and create the environment with `uv sync`. This installs the dependencies from `pyproject.toml`/`uv.lock` (e.g. numpy, seaborn, jupyter/nbclient for executing notebooks).
 
-4.  Enter the R Console and use command: `rmarkdown::render_site(encoding = 'UTF-8')`
+4.  Render the site with `quarto render` (or `quarto preview` to build and serve locally with live reload). The output is written to the `../ML_reference_site` directory.
 
 ## I want to get involved 
 
