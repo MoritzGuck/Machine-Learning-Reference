@@ -259,6 +259,237 @@ You get the direction of the next best parameter-combination by using a *stochas
 
 4.  From that we calculate the weights, biases and activations of the upstream layers $\rightarrow$ we *back-propagate*.
 
+
+<div class="backprop-widget">
+<p class="backprop-caption"><em>Worked example (sigmoid activations, cross-entropy loss): watch the forward pass, then the gradients flow backward through the network.</em></p>
+<svg id="bp-svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Animated neural network backpropagation diagram">
+<defs>
+<marker id="bp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#888"></path>
+</marker>
+<marker id="bp-arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"></path>
+</marker>
+<marker id="bp-arrow-bwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"></path>
+</marker>
+</defs>
+<text x="70" y="22" text-anchor="middle" class="bp-layer-label">Input</text>
+<text x="320" y="22" text-anchor="middle" class="bp-layer-label">Hidden</text>
+<text x="570" y="22" text-anchor="middle" class="bp-layer-label">Output</text>
+<g id="bp-edges"></g>
+<g id="bp-nodes"></g>
+<g id="bp-loss" opacity="0">
+<rect x="455" y="318" width="170" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"></rect>
+<text x="540" y="343" text-anchor="middle" class="bp-loss-text">Loss = 0.354</text>
+</g>
+<text id="bp-status" x="320" y="390" text-anchor="middle" class="bp-status">Press "Forward pass" to start.</text>
+</svg>
+<div class="backprop-controls">
+<button id="bp-forward" type="button">Forward pass</button>
+<button id="bp-backward" type="button">Backward pass</button>
+<button id="bp-reset" type="button">Reset</button>
+</div>
+<div id="bp-values" class="bp-values">
+<p id="bp-values-empty" class="bp-values-empty">The worked-example values appear here as you step through the animation.</p>
+<div id="bp-values-forward" class="bp-values-stage" hidden>
+<p class="bp-values-title">Forward pass (sigmoid, cross-entropy)</p>
+<table>
+<thead><tr><th>Node</th><th>z = w·x + b</th><th>a = σ(z)</th></tr></thead>
+<tbody>
+<tr><td>h₁</td><td class="num">0.5·1.0 + 0.8·0.5 + 0.2 = 1.10</td><td class="num hl-blue">0.750</td></tr>
+<tr><td>h₂</td><td class="num">0.3·1.0 + (−0.4)·0.5 + 0.1 = 0.20</td><td class="num hl-blue">0.550</td></tr>
+<tr><td>ŷ</td><td class="num">0.7·0.750 + 0.6·0.550 + 0.0 = 0.855</td><td class="num hl-blue">0.702</td></tr>
+</tbody>
+</table>
+<p class="bp-values-note">Target y = 1.000 → loss = −[y·log ŷ + (1−y)·log(1−ŷ)] = <b>0.354</b></p>
+</div>
+<div id="bp-values-backward" class="bp-values-stage" hidden>
+<p class="bp-values-title">Backward pass: gradients sent to hidden and input layers</p>
+<table>
+<thead><tr><th>Quantity</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>δ_out = ŷ − y</td><td class="num hl">0.702 − 1.000 = −0.298</td></tr>
+<tr><td>δ_h1 = δ_out · w_out,1 · h₁(1−h₁)</td><td class="num hl">−0.298 · 0.7 · 0.187 = −0.039</td></tr>
+<tr><td>δ_h2 = δ_out · w_out,2 · h₂(1−h₂)</td><td class="num hl">−0.298 · 0.6 · 0.247 = −0.044</td></tr>
+<tr><td>dL/dx₁ = δ_h1·w_h1,1 + δ_h2·w_h2,1</td><td class="num hl">−0.039·0.5 + −0.044·0.3 = −0.033</td></tr>
+<tr><td>dL/dx₂ = δ_h1·w_h1,2 + δ_h2·w_h2,2</td><td class="num hl">−0.039·0.8 + −0.044·(−0.4) = −0.014</td></tr>
+</tbody>
+</table>
+<p class="bp-values-note">Weight update (η = 0.5): w_out,1: 0.70 → 0.81, w_out,2: 0.60 → 0.68, b_out: 0.00 → 0.15</p>
+</div>
+</div>
+</div>
+<style>
+.backprop-widget { max-width: 680px; margin: 1.5rem auto; padding: 1rem; background: var(--bs-body-bg, #fff); border: 1px solid var(--bs-border-color, #ddd); border-radius: 12px; font-family: inherit; }
+.backprop-caption { font-size: 0.85rem; color: var(--bs-secondary-color, #555); margin-top: 0; text-align: center; }
+#bp-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.bp-layer-label { font-size: 13px; font-weight: 600; fill: var(--bs-secondary-color, #555); letter-spacing: 0.05em; text-transform: uppercase; }
+.bp-node { stroke-width: 2; }
+.bp-node-input { fill: #dbeafe; stroke: #2563eb; }
+.bp-node-hidden { fill: #ede9fe; stroke: #7c3aed; }
+.bp-node-output { fill: #dcfce7; stroke: #16a34a; }
+.bp-node-label { font-size: 13px; font-weight: 700; fill: #1f2937; }
+.bp-node-value { font-size: 11px; fill: #374151; }
+.bp-edge { stroke: #9ca3af; stroke-width: 1.5; fill: none; }
+.bp-loss-text { font-size: 15px; font-weight: 700; fill: #92400e; }
+.bp-status { font-size: 13px; fill: var(--bs-body-color, #222); font-weight: 600; }
+.backprop-controls { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.75rem; }
+.backprop-controls button { flex: 1 1 0; padding: 0.55rem 0.5rem; border-radius: 8px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; text-align: center; }
+.backprop-controls button:hover { opacity: 0.85; }
+.backprop-controls button#bp-reset { background: #fff; color: #333; border-color: #bbb; }
+.bp-values { margin-top: 0.75rem; border-top: 1px solid var(--bs-border-color, #ddd); padding-top: 0.75rem; }
+.bp-values-empty { color: var(--bs-secondary-color, #777); font-size: 0.85rem; font-style: italic; text-align: center; margin: 0.25rem 0; }
+.bp-values-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bs-secondary-color, #555); margin: 0 0 0.4rem; }
+.bp-values table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.bp-values th, .bp-values td { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--bs-border-color, #eee); }
+.bp-values th { color: var(--bs-secondary-color, #555); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.bp-values .num { font-variant-numeric: tabular-nums; font-family: monospace; font-size: 0.8rem; }
+.bp-values .hl { color: #dc2626; font-weight: 700; }
+.bp-values .hl-blue { color: #2563eb; font-weight: 700; }
+.bp-values-note { font-size: 0.8rem; margin: 0.5rem 0 0; }
+.bp-values-stage[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  const svg = document.getElementById('bp-svg');
+  const NS = 'http://www.w3.org/2000/svg';
+  const edgesG = document.getElementById('bp-edges');
+  const nodesG = document.getElementById('bp-nodes');
+  const status = document.getElementById('bp-status');
+  const lossBadge = document.getElementById('bp-loss');
+  const emptyEl = document.getElementById('bp-values-empty');
+  const forwardEl = document.getElementById('bp-values-forward');
+  const backwardEl = document.getElementById('bp-values-backward');
+  const layers = [
+    { name: 'input', x: 70, ys: [140, 260], cls: 'bp-node-input', labels: ['x₁', 'x₂'], values: ['1.00', '0.50'] },
+    { name: 'hidden', x: 320, ys: [140, 260], cls: 'bp-node-hidden', labels: ['h₁', 'h₂'], values: ['0.750', '0.550'] },
+    { name: 'output', x: 570, ys: [200], cls: 'bp-node-output', labels: ['ŷ'], values: ['0.702'] }
+  ];
+  const R = 30;
+  const edges = [];
+  for (let l = 0; l < layers.length - 1; l++) {
+    for (const y1 of layers[l].ys) {
+      for (const y2 of layers[l + 1].ys) {
+        edges.push({ x1: layers[l].x, y1: y1, x2: layers[l + 1].x, y2: y2, from: l, to: l + 1 });
+      }
+    }
+  }
+  for (const e of edges) {
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', e.x1 + R + 2); line.setAttribute('y1', e.y1);
+    line.setAttribute('x2', e.x2 - R - 2); line.setAttribute('y2', e.y2);
+    line.setAttribute('class', 'bp-edge');
+    line.setAttribute('marker-end', 'url(#bp-arrow)');
+    edgesG.appendChild(line);
+    e.line = line;
+  }
+  for (const layer of layers) {
+    for (let i = 0; i < layer.ys.length; i++) {
+      const y = layer.ys[i];
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', layer.x); c.setAttribute('cy', y); c.setAttribute('r', R);
+      c.setAttribute('class', 'bp-node ' + layer.cls);
+      nodesG.appendChild(c);
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', layer.x); t.setAttribute('y', y - 2);
+      t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'bp-node-label');
+      t.textContent = layer.labels[i];
+      nodesG.appendChild(t);
+      const v = document.createElementNS(NS, 'text');
+      v.setAttribute('x', layer.x); v.setAttribute('y', y + 14);
+      v.setAttribute('text-anchor', 'middle'); v.setAttribute('class', 'bp-node-value');
+      v.textContent = layer.values[i];
+      nodesG.appendChild(v);
+    }
+  }
+  function setStatus(msg) { status.textContent = msg; }
+  function showValues(which) {
+    emptyEl.hidden = which !== 'empty';
+    forwardEl.hidden = which !== 'forward';
+    backwardEl.hidden = which !== 'backward';
+  }
+  function animateEdge(edge, color, duration, forward, delay) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('r', '8'); dot.setAttribute('fill', color);
+        dot.setAttribute('opacity', '0.95');
+        svg.appendChild(dot);
+        const x1 = forward ? edge.x1 + R + 2 : edge.x2 - R - 2;
+        const y1 = forward ? edge.y1 : edge.y2;
+        const x2 = forward ? edge.x2 - R - 2 : edge.x1 + R + 2;
+        const y2 = forward ? edge.y2 : edge.y1;
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          dot.setAttribute('cx', x1 + (x2 - x1) * ease);
+          dot.setAttribute('cy', y1 + (y2 - y1) * ease);
+          if (t < 1) requestAnimationFrame(frame);
+          else { dot.remove(); resolve(); }
+        }
+        requestAnimationFrame(frame);
+      }, delay);
+    });
+  }
+  function setEdgeHighlight(edge, color, marker) {
+    edge.line.setAttribute('stroke', color);
+    edge.line.setAttribute('stroke-width', '3');
+    edge.line.setAttribute('marker-end', 'url(#' + marker + ')');
+  }
+  function resetEdges() {
+    for (const e of edges) {
+      e.line.setAttribute('stroke', '#9ca3af');
+      e.line.setAttribute('stroke-width', '1.5');
+      e.line.setAttribute('marker-end', 'url(#bp-arrow)');
+    }
+  }
+  let busy = false;
+  async function forwardPass() {
+    if (busy) return; busy = true;
+    resetEdges(); lossBadge.setAttribute('opacity', '0');
+    setStatus('Forward pass: activations flow input to hidden to output...');
+    showValues('empty');
+    const wave1 = edges.filter(e => e.from === 0);
+    const wave2 = edges.filter(e => e.from === 1);
+    wave1.forEach(e => setEdgeHighlight(e, '#2563eb', 'bp-arrow-fwd'));
+    await Promise.all(wave1.map((e, i) => animateEdge(e, '#2563eb', 900, true, i * 60)));
+    wave2.forEach(e => setEdgeHighlight(e, '#2563eb', 'bp-arrow-fwd'));
+    await Promise.all(wave2.map((e, i) => animateEdge(e, '#2563eb', 900, true, i * 60)));
+    lossBadge.setAttribute('opacity', '1');
+    setStatus('Loss computed: difference between prediction y-hat and label y.');
+    showValues('forward');
+    busy = false;
+  }
+  async function backwardPass() {
+    if (busy) return; busy = true;
+    resetEdges();
+    lossBadge.setAttribute('opacity', '1');
+    setStatus('Backward pass: gradients flow output to hidden to input...');
+    showValues('empty');
+    const wave2 = edges.filter(e => e.from === 1);
+    const wave1 = edges.filter(e => e.from === 0);
+    wave2.forEach(e => setEdgeHighlight(e, '#dc2626', 'bp-arrow-bwd'));
+    await Promise.all(wave2.map((e, i) => animateEdge(e, '#dc2626', 900, false, i * 60)));
+    wave1.forEach(e => setEdgeHighlight(e, '#dc2626', 'bp-arrow-bwd'));
+    await Promise.all(wave1.map((e, i) => animateEdge(e, '#dc2626', 900, false, i * 60)));
+    setStatus('Gradients reached the input layer: weights and biases updated (w <- w - eta * gradL).');
+    showValues('backward');
+    busy = false;
+  }
+  function reset() {
+    resetEdges();
+    lossBadge.setAttribute('opacity', '0');
+    setStatus('Press "Forward pass" to start.');
+    showValues('empty');
+  }
+  document.getElementById('bp-forward').addEventListener('click', forwardPass);
+  document.getElementById('bp-backward').addEventListener('click', backwardPass);
+  document.getElementById('bp-reset').addEventListener('click', reset);
+})();
+</script>
+
 ### Initialization
 
 The weights of the nodes are commonly initialized randomly with a certain distribution. The biases are commonly initialized as zero, thus 0-centering of the input data is recommended.
