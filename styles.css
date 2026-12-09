@@ -1,0 +1,210 @@
+kbd {
+  border-radius: 2px; 
+  padding: 4px; 
+  box-shadow: 1px 1px 2px;
+  color: black;
+  font-size: 0.85em;
+}/* css styles */
+
+th {
+  border: none !important;
+}
+
+table, .table {
+  border-bottom-width: 0px;
+}
+
+code {
+  background: #eceff1 !important;
+  color: rgb(10, 10, 10);
+}
+
+div.sourceCode {
+  background-color: #eceff1 !important;
+}
+
+body.quarto-dark code,
+body.quarto-dark div.sourceCode,
+body.quarto-dark pre,
+body.quarto-dark pre code {
+  background-color: #2d3339 !important;
+  color: #f8f9fa;
+}
+
+body .code-with-filename-file pre {
+  background-color: transparent !important;
+}
+
+body.quarto-dark .sidebar-search input,
+body.quarto-dark #quarto-search input,
+body.quarto-dark .aa-Input,
+body.quarto-dark .aa-Panel,
+body.quarto-dark .aa-List,
+body.quarto-dark .aa-Item {
+  background-color: #343a40;
+  color: #f8f9fa;
+}
+
+body.quarto-dark .sidebar-search input::placeholder,
+body.quarto-dark #quarto-search input::placeholder,
+body.quarto-dark .aa-Input::placeholder {
+  color: #adb5bd;
+}
+
+table.quarto-listing-table th a.desc:after {
+ width: 0px !important;
+}
+
+table.quarto-listing-table th a.asc:after {
+  width: 0px !important;
+ }
+ 
+.no-copy .code-copy-button {
+  display: none;
+}
+
+/* Make link colour match the navbar background (primary) */
+:root {
+  --bs-link-color: var(--bs-primary);
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color: var(--bs-primary);
+  --bs-link-hover-color-rgb: var(--bs-primary-rgb);
+}
+
+/* Use a lighter shade of the navbar blue for contrast in dark mode. */
+body.quarto-dark {
+  --bs-link-color: #9eb8d1;
+  --bs-link-color-rgb: 158, 184, 209;
+  --bs-link-hover-color: #c1d3e4;
+  --bs-link-hover-color-rgb: 193, 211, 228;
+}
+
+div.sidebar-item-container:hover,
+div.sidebar-item-container:focus,
+div.sidebar-item-container .active,
+div.sidebar-item-container .show > .nav-link,
+div.sidebar-item-container .sidebar-link > code {
+  color: var(--bs-link-color);
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  color: var(--bs-link-color) !important;
+  border-left-color: var(--bs-link-color);
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a:hover,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a:hover {
+  color: var(--bs-link-hover-color) !important;
+}
+
+/* Keep navbar links legible against the blue navbar itself. */
+.bg-primary .navbar-nav .show > .nav-link,
+.bg-primary .navbar-nav .nav-link.active,
+.bg-primary .navbar-nav .nav-link:hover,
+.bg-primary .navbar-nav .nav-link:focus {
+  color: #fff !important;
+}
+
+.panel-tabset .nav-tabs .nav-link:not(.active):not(.disabled) {
+  color: var(--bs-link-color);
+}
+
+.panel-tabset .nav-tabs .nav-link:not(.active):not(.disabled):hover,
+.panel-tabset .nav-tabs .nav-link:not(.active):not(.disabled):focus {
+  color: var(--bs-link-hover-color);
+}
+
+.listing-pagination .pagination {
+  --bs-pagination-bg: var(--bs-primary);
+  --bs-pagination-hover-bg: #4d6982;
+  --bs-pagination-focus-color: #fff;
+  --bs-pagination-focus-bg: #4d6982;
+  --bs-pagination-active-bg: #4d6982;
+  --bs-pagination-disabled-bg: #576b7c;
+}
+
+/* Match light-mode flowcharts to the site's blue palette. */
+body.quarto-light svg.mermaid-js .node rect,
+body.quarto-light svg.mermaid-js .node circle,
+body.quarto-light svg.mermaid-js .node ellipse,
+body.quarto-light svg.mermaid-js .node polygon,
+body.quarto-light svg.mermaid-js .node path {
+  fill: #dce8f3 !important;
+  stroke: #718da5 !important;
+}
+
+body.quarto-light svg.mermaid-js .cluster > rect {
+  fill: #f1f5f8 !important;
+  stroke: #9eb8d1 !important;
+}
+
+body.quarto-light svg.mermaid-js .nodeLabel,
+body.quarto-light svg.mermaid-js .cluster-label span,
+body.quarto-light svg.mermaid-js .edgeLabel span,
+body.quarto-light svg.mermaid-js .edgeLabel p {
+  color: #2c3e50 !important;
+}
+
+body.quarto-light svg.mermaid-js .node .label text,
+body.quarto-light svg.mermaid-js .cluster-label text {
+  fill: #2c3e50 !important;
+}
+
+body.quarto-light svg.mermaid-js .edgeLabel,
+body.quarto-light svg.mermaid-js .edgeLabel p,
+body.quarto-light svg.mermaid-js .labelBkg {
+  background-color: #f1f5f8 !important;
+}
+
+body.quarto-light svg.mermaid-js .flowchart-link {
+  stroke: #4d6982 !important;
+}
+
+body.quarto-light svg.mermaid-js .marker {
+  fill: #4d6982 !important;
+  stroke: #4d6982 !important;
+}
+
+/* Mermaid's default theme needs a dark palette for flowcharts. */
+body.quarto-dark svg.mermaid-js .node rect,
+body.quarto-dark svg.mermaid-js .node circle,
+body.quarto-dark svg.mermaid-js .node ellipse,
+body.quarto-dark svg.mermaid-js .node polygon,
+body.quarto-dark svg.mermaid-js .node path {
+  fill: #375a7f !important;
+  stroke: #9eb8d1 !important;
+}
+
+body.quarto-dark svg.mermaid-js .cluster > rect {
+  fill: #293743 !important;
+  stroke: #718da5 !important;
+}
+
+body.quarto-dark svg.mermaid-js .nodeLabel,
+body.quarto-dark svg.mermaid-js .cluster-label span,
+body.quarto-dark svg.mermaid-js .edgeLabel span,
+body.quarto-dark svg.mermaid-js .edgeLabel p {
+  color: #f1f5f9 !important;
+}
+
+body.quarto-dark svg.mermaid-js .node .label text,
+body.quarto-dark svg.mermaid-js .cluster-label text {
+  fill: #f1f5f9 !important;
+}
+
+body.quarto-dark svg.mermaid-js .edgeLabel,
+body.quarto-dark svg.mermaid-js .edgeLabel p,
+body.quarto-dark svg.mermaid-js .labelBkg {
+  background-color: #293743 !important;
+}
+
+body.quarto-dark svg.mermaid-js .flowchart-link {
+  stroke: #c1d3e4 !important;
+  filter: drop-shadow(0 0 1px #1b2731);
+}
+
+body.quarto-dark svg.mermaid-js .marker {
+  fill: #c1d3e4 !important;
+  stroke: #c1d3e4 !important;
+}
