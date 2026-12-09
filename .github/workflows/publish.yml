@@ -14,20 +14,26 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           tinytex: true
 
-      - name: Install Python and Dependencies
-        uses: actions/setup-python@v4
+      - name: Install Quarto Extension - FontAwesome
+        run: quarto add --no-prompt quarto-ext/fontawesome
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
         with:
-          python-version: '3.10'
-          cache: 'pip'
-      - run: pip install jupyter
-      - run: pip install -r requirements.txt
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Install dependencies
+        run: uv sync --locked --all-extras
 
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
@@ -35,6 +41,6 @@ jobs:
           target: gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
+          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
 
           
