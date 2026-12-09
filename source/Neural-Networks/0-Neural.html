@@ -163,6 +163,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../../styles.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -653,7 +654,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sigmoidlogistic-functions">Sigmoid/Logistic Functions</h3>
 <p>This activation function is often used in the last layer of NNs for classification (since it scales the output between 0 and 1).</p>
 <p><span class="math display">f(x) = \frac{1}{1+e^{-x}}</span></p>
-<div id="dc356b13" class="cell" data-execution_count="1">
+<div id="eab7628b" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -692,7 +693,7 @@ window.Quarto = {
 <section id="tanh-functions" class="level3">
 <h3 class="anchored" data-anchor-id="tanh-functions">Tanh Functions</h3>
 <p><span class="math display"> f(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}} </span></p>
-<div id="0c5433a2" class="cell" data-execution_count="2">
+<div id="924552de" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -729,7 +730,7 @@ window.Quarto = {
 <section id="rectifiersrelu" class="level3">
 <h3 class="anchored" data-anchor-id="rectifiersrelu">Rectifiers/ReLU</h3>
 <p><span class="math display">f(x) = \max(0,x)</span></p>
-<div id="9884c157" class="cell" data-execution_count="3">
+<div id="b69ddfac" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -771,7 +772,7 @@ window.Quarto = {
         x \text{ if } x \ge 0
         \end{cases}
 </span></p>
-<div id="ad1133d6" class="cell" data-execution_count="4">
+<div id="b51d66c9" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1391,7 +1392,7 @@ XXXX adapted spectral clustering (section <a href="#Spectral%20Clustering">3.3</
 <h2 class="anchored" data-anchor-id="contrastive-learning">Contrastive Learning</h2>
 <p>You train/fine-tune a model, so that similar samples are close together in feature space and dissimilar samples are far apart. This is done by using a contrastive loss function. The model is trained on pairs of samples. The loss function is minimized, when the distance between similar samples is small and the distance between dissimilar samples is large.</p>
 <p>More info: <a href="https://builtin.com/machine-learning/contrastive-learning">builtin.com</a></p>
-<div id="b708e6f5" class="cell" data-execution_count="5">
+<div id="33ccff2f" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
