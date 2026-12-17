@@ -95,7 +95,7 @@ format:
     number-depth: 2
     shift-heading-level-by: -1
     html-math-method: katex
-    output_dir: "../ML_reference_site"
+    output_dir: "./ML_reference_site"
     fontsize: 1.02em
     monofont: Courier
     link-external-icon: true
