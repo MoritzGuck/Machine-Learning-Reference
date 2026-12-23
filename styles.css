@@ -65,6 +65,8 @@ table.quarto-listing-table th a.asc:after {
 
 /* Make link colour match the navbar background (primary) */
 :root {
+  --bs-primary: #436eae;
+  --bs-primary-rgb: 67, 110, 174;
   --bs-link-color: var(--bs-primary);
   --bs-link-color-rgb: var(--bs-primary-rgb);
   --bs-link-hover-color: var(--bs-primary);
@@ -96,6 +98,19 @@ div.sidebar-item-container .sidebar-link > code {
 .sidebar nav[role="doc-toc"] ul > li > a:hover,
 .sidebar nav[role="doc-toc"] ul > li > ul > li > a:hover {
   color: var(--bs-link-hover-color) !important;
+}
+
+/* Give the SVG logo explicit dimensions in the navbar. */
+#quarto-header .navbar-logo {
+  width: 32px;
+  height: 32px;
+  max-height: none;
+  padding-right: 0;
+}
+
+/* Add a subtle glow to navbar text. */
+#quarto-header .navbar-brand {
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.35);
 }
 
 /* Keep navbar links legible against the blue navbar itself. */
