@@ -44,7 +44,7 @@ book:
         - "source/tutorials/creating_grounding_db.ipynb"
 
   navbar:
-    background: primary # Optional: styles the bar
+    background: "#436eae" # Optional: styles the bar
     left:
       - text: "Cheat Sheets"
         href: https://moritzguck.github.io/Code-Cheatsheets/
