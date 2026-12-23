@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0a8c4ea6e5b043de0990e796c2e91e22.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-b8260e18d3bacf073617b2e6db1e56c6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-0a8c4ea6e5b043de0990e796c2e91e22.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-07e752da4e32318908d5c09677e8865c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-ed22cd0dc48a2b7dd06fadf176611403.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-07e752da4e32318908d5c09677e8865c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -353,6 +353,10 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Machine Learning Reference</span>
     </a>
@@ -646,7 +650,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="sigmoidlogistic-functions">Sigmoid/Logistic Functions</h3>
 <p>This activation function is often used in the last layer of NNs for classification (since it scales the output between 0 and 1).</p>
 <p><span class="math display">f(x) = \frac{1}{1+e^{-x}}</span></p>
-<div id="dac7b705" class="cell" data-execution_count="1">
+<div id="cd461c28" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -685,7 +689,7 @@ window.Quarto = {
 <section id="tanh-functions" class="level3">
 <h3 class="anchored" data-anchor-id="tanh-functions">Tanh Functions</h3>
 <p><span class="math display"> f(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}} </span></p>
-<div id="4d853f91" class="cell" data-execution_count="2">
+<div id="98ee9637" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -722,7 +726,7 @@ window.Quarto = {
 <section id="rectifiersrelu" class="level3">
 <h3 class="anchored" data-anchor-id="rectifiersrelu">Rectifiers/ReLU</h3>
 <p><span class="math display">f(x) = \max(0,x)</span></p>
-<div id="6788cd10" class="cell" data-execution_count="3">
+<div id="46d8ae8e" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -764,7 +768,7 @@ window.Quarto = {
         x \text{ if } x \ge 0
         \end{cases}
 </span></p>
-<div id="27b7a0c8" class="cell" data-execution_count="4">
+<div id="f25985f1" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1384,7 +1388,7 @@ XXXX adapted spectral clustering (section <a href="#Spectral%20Clustering">3.3</
 <h2 class="anchored" data-anchor-id="contrastive-learning">Contrastive Learning</h2>
 <p>You train/fine-tune a model, so that similar samples are close together in feature space and dissimilar samples are far apart. This is done by using a contrastive loss function. The model is trained on pairs of samples. The loss function is minimized, when the distance between similar samples is small and the distance between dissimilar samples is large.</p>
 <p>More info: <a href="https://builtin.com/machine-learning/contrastive-learning">builtin.com</a></p>
-<div id="cc1fcfdc" class="cell" data-execution_count="5">
+<div id="8285bfa1" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
