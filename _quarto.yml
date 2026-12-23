@@ -52,7 +52,7 @@ book:
       - text: "ML"
         href: https://ml-reference.net
       - text: "Engineering"
-        href: coming_soon.qmd
+        href: https://moritzguck.github.io/AI-Engineering-Guide/
       - text: "Blog"
         href: coming_soon.qmd
 
